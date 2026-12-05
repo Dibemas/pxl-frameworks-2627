@@ -1,0 +1,41 @@
+[project]
+name = "pxl-frameworks-2627"
+version = "2026.12.7"
+description = "Student environment for Labs 1-3 of Programming Frameworks (PXL AI Technology Architect)"
+requires-python = "==3.12.*"
+dependencies = [
+    "pandas==3.0.5",
+    "numpy==2.5.3",
+    "pyarrow==25.0.1",
+    "matplotlib==3.11.2",
+    "seaborn",
+    "scikit-learn==1.9.1",
+    # Same XGBoost version everywhere, two package names:
+    # xgboost-cpu skips the large GPU (NCCL) dependency but has no macOS build.
+    "xgboost==3.4.1 ; sys_platform == 'darwin'",
+    "xgboost-cpu==3.4.1 ; sys_platform != 'darwin'",
+    "shap",
+    "torch==2.14.0",
+    "onnx",
+    "onnxscript",
+    "onnxruntime",
+    "jupyterlab==4.6.3",
+    "ipywidgets",
+]
+
+[tool.uv]
+package = false
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

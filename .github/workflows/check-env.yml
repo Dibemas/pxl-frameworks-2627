@@ -1,0 +1,50 @@
+name: Check student environment
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - pyproject.toml
+      - uv.lock
+      - requirements-*.txt
+      - check_env.py
+      - .github/workflows/check-env.yml
+
+jobs:
+  pip:
+    name: pip · ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04,     req: requirements-win-linux.txt }
+          - { os: ubuntu-24.04-arm, req: requirements-win-linux.txt }
+          - { os: windows-latest,   req: requirements-win-linux.txt }
+          - { os: macos-latest,     req: requirements-mac.txt }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: OpenMP runtime for XGBoost (macOS only)
+        if: runner.os == 'macOS'
+        run: brew install libomp
+      - run: python -m pip install --disable-pip-version-check -r ${{ matrix.req }}
+      - run: python check_env.py
+
+  uv:
+    name: uv · ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: OpenMP runtime for XGBoost (macOS only)
+        if: runner.os == 'macOS'
+        run: brew install libomp
+      - run: uv sync --locked
+      - run: uv run python check_env.py
