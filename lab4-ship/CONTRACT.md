@@ -21,7 +21,7 @@ Response `200`:
 {
   "status": "ok",
   "model": "fallback-logreg",
-  "versions": {"python": "3.12.13", "sklearn": "1.9.1", "xgboost": "3.4.1"}
+  "versions": {"python": "3.12.16", "sklearn": "1.9.1", "xgboost": "3.4.1"}
 }
 ```
 
@@ -79,7 +79,7 @@ Everything the API loads lives in `model/`. The API reads `model/model_card.json
   "features": ["V1", "V2", "…", "V28", "Amount"],
   "threshold": 0.42,
   "trained_on": "what data, which split",
-  "versions": {"python": "3.12.13", "sklearn": "1.9.1", "xgboost": "3.4.1"}
+  "versions": {"python": "3.12.16", "sklearn": "1.9.1", "xgboost": "3.4.1"}
 }
 ```
 
