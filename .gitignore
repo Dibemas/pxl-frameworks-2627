@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Local settings
+.env
+.DS_Store
+solutions/
+
+# Model files: only the Lab 4 fallback model is committed
+*.joblib
+!lab4-ship/model/fallback_*
+
+# Harness output
+lab3-bakeoff/results/*
+!lab3-bakeoff/results/.gitkeep
