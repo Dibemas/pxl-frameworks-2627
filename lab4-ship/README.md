@@ -2,9 +2,11 @@
 
 Model file → FastAPI `/predict` → Streamlit page, packaged with Docker. Then another team gets your folder, five minutes and your README, and tries to get one prediction on their own laptop. It works or it does not.
 
-Everything runs in Docker. Any engine works: Docker Desktop, Rancher Desktop (dockerd/moby) or Podman Desktop with compose. Commands below are for macOS/Linux; on Windows use PowerShell and replace `cp` with `copy`.
+Everything runs in Docker. Any engine works: Docker Desktop, Rancher Desktop (dockerd/moby) or Podman Desktop with compose. Make sure it is **started** before you type `docker` commands. On Windows, use PowerShell (not *Command Prompt*): the commands below then work as written.
 
 ## 1 · At 18:00: download the image (5 minutes of attention, then it runs in the background)
+
+First get the repository on your laptop: see [Get the repository](../README.md#get-the-repository-on-your-laptop) (git clone, or Download ZIP). Then, in a terminal, from the `pxl-frameworks-2627` folder (`pxl-frameworks-2627-main` if you downloaded the ZIP):
 
 ```bash
 cd lab4-ship

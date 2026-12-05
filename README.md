@@ -13,7 +13,62 @@ Tonight your assistant writes the code. You brief it, check what comes back, cho
 
 ## Before class
 
-Read [PRECLASS.md](PRECLASS.md): Docker installed, and the Lab 4 image downloaded.
+Docker installed and tested: see [PRECLASS.md](PRECLASS.md).
+
+## Get the repository on your laptop
+
+Every command below is typed in a **terminal**:
+
+| | Open a terminal |
+|---|---|
+| Windows | Start menu → type `PowerShell` → *Windows PowerShell*. Use PowerShell, not *Command Prompt*: then every command in this repo works as written. |
+| Mac | `Cmd`+`Space` → type `Terminal` → Enter |
+| Linux | Your terminal app (often `Ctrl`+`Alt`+`T`) |
+
+### 1. Is git installed?
+
+```bash
+git --version
+```
+
+If you see a version number (for example `git version 2.47.1`), go to step 2. If you get *command not found* or *not recognized*, install git:
+
+| | Install git |
+|---|---|
+| Windows | `winget install --id Git.Git -e --source winget`, or download the installer from [git-scm.com/download/win](https://git-scm.com/download/win) and accept the defaults. **Then close PowerShell and open a new one**, otherwise it does not find `git`. |
+| Mac | Run `xcode-select --install` and click *Install* in the window that appears (about 5 minutes). With Homebrew, `brew install git` also works. |
+| Linux | Ubuntu or Debian: `sudo apt install git`. Fedora: `sudo dnf install git` |
+
+Run `git --version` again to check.
+
+### 2. Download (clone) the repository
+
+Clone the repository into your home folder:
+
+```bash
+cd ~
+git clone https://github.com/Dibemas/pxl-frameworks-2627.git
+cd pxl-frameworks-2627
+```
+
+The same commands work in PowerShell. Your files are now in `C:\Users\<you>\pxl-frameworks-2627` (Windows), `/Users/<you>/pxl-frameworks-2627` (Mac) or `/home/<you>/pxl-frameworks-2627` (Linux).
+
+Avoid a folder that OneDrive, iCloud or Dropbox syncs (on Windows, *Documents* often is): syncing can lock files while Docker uses them.
+
+Does the lecturer announce a change during class? Get it with `git pull`, run inside the `pxl-frameworks-2627` folder.
+
+### No git, and no time to install it?
+
+On the [repository page](https://github.com/Dibemas/pxl-frameworks-2627), click the green **Code** button → **Download ZIP**. Unzip it (Windows: right-click → *Extract All*; do not work inside the zip). Find the folder `pxl-frameworks-2627-main` that holds `README.md` and the `lab4-ship` folder (Windows sometimes puts it inside a second folder with the same name), and open a terminal there:
+
+- Windows 11: right-click the folder → *Open in Terminal*.
+- Mac: type `cd ` (with a space) in Terminal, drag the folder onto the Terminal window, press Enter.
+
+Everything works the same, except `git pull`: for a change you download the ZIP again.
+
+### Where am I?
+
+Most "file not found" errors tonight come from running a command in the wrong folder. `pwd` shows the folder you are in, `ls` shows what is in it, `cd ..` goes one folder up. The Lab 4 commands are run inside `pxl-frameworks-2627/lab4-ship`.
 
 ## Setup for Labs 1–3
 
