@@ -105,6 +105,11 @@ def xgboost_model():
 def torch_model():
     import torch
 
+    if sys.platform == "darwin":
+        # On macOS, XGBoost (Homebrew libomp) and torch (its own libomp) load two OpenMP
+        # runtimes. Torch training after XGBoost training in the same process then hangs.
+        # One torch thread avoids it and costs nothing for small tabular networks.
+        torch.set_num_threads(1)
     torch.manual_seed(0)
     Xt, yt = torch.from_numpy(X), torch.from_numpy(y).float()
     net = torch.nn.Sequential(torch.nn.Linear(5, 8), torch.nn.ReLU(), torch.nn.Linear(8, 1))
