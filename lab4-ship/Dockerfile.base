@@ -1,0 +1,23 @@
+# Base image for Lab 4: Python 3.12 and every dependency, nothing of your own code.
+# Built for linux/amd64 (Windows, Intel Macs, Linux) and linux/arm64 (Apple Silicon).
+# Published as ghcr.io/dibemas/pxl-lab4-base:2627. Build it locally only if the pull fails:
+#   docker build -f Dockerfile.base -t pxl-lab4-base:2627 .
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+
+COPY requirements.lock /tmp/requirements.lock
+RUN pip install --no-cache-dir -r /tmp/requirements.lock \
+ && rm /tmp/requirements.lock \
+ && useradd --create-home --uid 1000 app
+
+WORKDIR /lab
+USER app
+
+LABEL org.opencontainers.image.source="https://github.com/Dibemas/pxl-frameworks-2627" \
+      org.opencontainers.image.description="PXL Programming Frameworks, Lab 4 base image: FastAPI, Streamlit, scikit-learn, XGBoost, onnxruntime" \
+      org.opencontainers.image.licenses="MIT"

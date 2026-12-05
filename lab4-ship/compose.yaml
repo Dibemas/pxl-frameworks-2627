@@ -1,0 +1,61 @@
+name: lab4
+
+x-app: &app
+  build:
+    context: .
+    args:
+      BASE_IMAGE: ${BASE_IMAGE:-ghcr.io/dibemas/pxl-lab4-base:2627}
+  image: lab4-app:local
+  pull_policy: never
+
+services:
+  api:
+    <<: *app
+    command: >-
+      uvicorn app.api:app --host 0.0.0.0 --port 8000
+      --reload --reload-dir app --reload-dir model
+      --reload-include '*.py' --reload-include '*.json' --reload-include '*.joblib' --reload-include '*.onnx'
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./app:/lab/app:ro
+      - ./model:/lab/model:ro
+    environment:
+      WATCHFILES_FORCE_POLLING: "true"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+
+  ui:
+    <<: *app
+    command: streamlit run app/ui.py --server.port 8501 --server.address 0.0.0.0 --server.fileWatcherType poll --server.headless true
+    ports:
+      - "${UI_PORT:-8501}:8501"
+    volumes:
+      - ./app:/lab/app:ro
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # Tools: run them with  docker compose run --rm preflight  /  docker compose run --rm check
+  preflight:
+    image: ${BASE_IMAGE:-ghcr.io/dibemas/pxl-lab4-base:2627}
+    profiles: [tools]
+    command: python preflight.py
+    volumes:
+      - ./:/lab:ro
+
+  check:
+    image: ${BASE_IMAGE:-ghcr.io/dibemas/pxl-lab4-base:2627}
+    profiles: [tools]
+    command: python check.py --url http://api:8000
+    volumes:
+      - ./:/lab:ro
+    depends_on:
+      api:
+        condition: service_started
