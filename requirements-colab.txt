@@ -1,0 +1,5 @@
+# Google Colab: only the packages Colab does not have. Colab's own pandas, scikit-learn,
+# xgboost and torch stay as they are; check_env.py prints their versions.
+onnx==1.23.2
+onnxscript==0.7.2
+onnxruntime==1.32.0

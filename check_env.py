@@ -1,9 +1,12 @@
 """Check the Python environment for Labs 1-3.
 
 Run:  uv run python check_env.py     (or: python check_env.py inside your venv)
+Colab: !python check_env.py           (after !pip install -q -r requirements-colab.txt)
 Ends with READY, or with a list of what is missing.
 """
 import importlib
+import importlib.util
+import os
 import platform
 import sys
 import time
@@ -22,6 +25,10 @@ PACKAGES = [
     ("onnxruntime", "onnxruntime"),
     ("jupyterlab", "jupyterlab"),
 ]
+
+COLAB = "COLAB_RELEASE_TAG" in os.environ or importlib.util.find_spec("google.colab") is not None
+if COLAB:  # Colab is its own notebook server and brings its own Python and package versions
+    PACKAGES = [p for p in PACKAGES if p[0] != "jupyterlab"]
 
 problems = []
 broken = set()  # packages that failed to import: their model test is skipped
@@ -52,8 +59,10 @@ def fail(msg):
         problems.append(msg)
 
 
-print(f"Python {platform.python_version()} on {platform.system()} {platform.machine()}")
-if sys.version_info[:2] != (3, 12):
+print(f"Python {platform.python_version()} on {platform.system()} {platform.machine()}" + (" (Google Colab)" if COLAB else ""))
+if COLAB:
+    print("  note  On Colab the versions are Colab's own. Write them in your model card for Lab 4.")
+elif sys.version_info[:2] != (3, 12):
     fail(f"Python 3.12 expected, found {platform.python_version()}")
 
 print("\nPackages")

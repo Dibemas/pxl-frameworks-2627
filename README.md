@@ -17,6 +17,8 @@ Docker installed and tested: see [PRECLASS.md](PRECLASS.md).
 
 ## Get the repository on your laptop
 
+Needed for Lab 4 (and for Labs 1–3 if you run them locally instead of on Colab).
+
 Every command below is typed in a **terminal**:
 
 | | Open a terminal |
@@ -72,7 +74,31 @@ Most "file not found" errors tonight come from running a command in the wrong fo
 
 ## Setup for Labs 1–3
 
-Python 3.12. Either with [uv](https://docs.astral.sh/uv/):
+### Recommended: Google Colab
+
+Colab runs in your browser, so nothing to install, and it is what we support during class. You need a Google account.
+
+1. Go to [colab.research.google.com](https://colab.research.google.com) and sign in. *File → New notebook*.
+2. Paste this into the first cell and run it (`Shift`+`Enter`):
+
+   ```python
+   !git clone https://github.com/Dibemas/pxl-frameworks-2627.git
+   %cd pxl-frameworks-2627
+   !pip install -q -r requirements-colab.txt
+   !python check_env.py      # must end with READY
+   ```
+
+3. The repository's files, including `data/creditcard-subset.parquet`, are now in the *Files* pane on the left (folder icon).
+
+A notebook from the repository can also be opened directly: *File → Open notebook → GitHub*, paste `https://github.com/Dibemas/pxl-frameworks-2627`, pick the notebook. Run the cell from step 2 first in that notebook too.
+
+**Colab forgets everything when the session ends.** Download what you want to keep (*Files* pane → right-click → *Download*), in particular your Lab 3 model file: Lab 4 runs on your laptop and needs it there. Saving your notebook: *File → Save a copy in Drive*.
+
+Colab brings its own versions of scikit-learn, XGBoost and PyTorch; `check_env.py` prints them. Write them in your model card in Lab 4: that is exactly what the card is for.
+
+### Alternative: on your laptop
+
+Possible, with a local AI code assistant, but harder for us to support during class. Python 3.12. Either with [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync
