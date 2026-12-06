@@ -122,6 +122,7 @@ python -m venv .venv
 
 | Lab | Folder |
 |---|---|
+| 3 · Framework bake-off | [`lab3-bakeoff/`](lab3-bakeoff/) · [open in Colab](https://colab.research.google.com/github/Dibemas/pxl-frameworks-2627/blob/main/lab3-bakeoff/lab3_bakeoff.ipynb) |
 | 4 · Ship it, hand it over | [`lab4-ship/`](lab4-ship/) |
 
 Data and licences: [`data/README.md`](data/README.md).
