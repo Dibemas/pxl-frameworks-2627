@@ -76,25 +76,20 @@ Most "file not found" errors tonight come from running a command in the wrong fo
 
 ### Recommended: Google Colab
 
-Colab runs in your browser, so nothing to install, and it is what we support during class. You need a Google account.
+Colab runs in your browser: nothing to install, and it is what we support during class. You need a Google account. **You do not clone anything for Colab**: each lab notebook opens straight from GitHub and fetches what it needs itself.
 
-1. Go to [colab.research.google.com](https://colab.research.google.com) and sign in. *File → New notebook*.
-2. Paste this into the first cell and run it (`Shift`+`Enter`):
+1. Open the lab's notebook with its link:
+   - Lab 1: [open in Colab](https://colab.research.google.com/github/Dibemas/pxl-frameworks-2627/blob/main/lab1-wine/AITA_2627_WINE_START.ipynb)
+   - Lab 2: [open in Colab](https://colab.research.google.com/github/Dibemas/pxl-frameworks-2627/blob/main/lab2-review/fraud_model_v1.ipynb)
+   - Lab 3: [open in Colab](https://colab.research.google.com/github/Dibemas/pxl-frameworks-2627/blob/main/lab3-bakeoff/lab3_bakeoff.ipynb)
 
-   ```python
-   !git clone https://github.com/Dibemas/pxl-frameworks-2627.git
-   %cd pxl-frameworks-2627
-   !pip install -q -r requirements-colab.txt
-   !python check_env.py      # must end with READY
-   ```
+   Or in Colab: *File → Open notebook → GitHub*, type `Dibemas/pxl-frameworks-2627`, press Enter and pick the notebook.
+2. Sign in, then *File → Save a copy in Drive*. Without a copy, your changes are gone when the session ends.
+3. Run the cells from the top. Labs 1 and 2 load their data from GitHub. In Lab 3 the first cell downloads the repository into Colab by itself (about 20 seconds).
 
-3. The repository's files, including `data/creditcard-subset.parquet`, are now in the *Files* pane on the left (folder icon).
+Each notebook runs on its own Colab machine: files you see in one notebook's *Files* pane (folder icon on the left) are not there in another notebook. That is fine: every notebook gets what it needs.
 
-A notebook from the repository can also be opened directly: *File → Open notebook → GitHub*, paste `https://github.com/Dibemas/pxl-frameworks-2627`, pick the notebook. Run the cell from step 2 first in that notebook too.
-
-**Colab forgets everything when the session ends.** Download what you want to keep (*Files* pane → right-click → *Download*), in particular your Lab 3 model file: Lab 4 runs on your laptop and needs it there. Saving your notebook: *File → Save a copy in Drive*.
-
-Colab brings its own versions of scikit-learn, XGBoost and PyTorch; `check_env.py` prints them. Write them in your model card in Lab 4: that is exactly what the card is for.
+**Colab forgets its files when the session ends.** Lab 3's last steps download what you need for Lab 4 (`lab4_model_<name>.zip`) and your notebook for the hand-in: keep both on your laptop.
 
 ### Alternative: on your laptop
 
