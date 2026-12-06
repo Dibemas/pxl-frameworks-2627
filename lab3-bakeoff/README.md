@@ -17,8 +17,9 @@ In Colab, keep the runtime on **CPU** (*Runtime → Change runtime type*), and s
 1. Run the setup cell and the floor (`Dummy`, random scores).
 2. Let your assistant fill in the three contender cells. Run the bake-off.
 3. Explain one flagged transaction with SHAP.
-4. Write five lines in [`verdicts/lab3_decision_record.md`](../verdicts/lab3_decision_record.md).
+4. Fill in the five-line decision record in the notebook.
 5. Save the winner for Lab 4 with `harness.export_for_lab4(...)`: you get `lab4_model_<name>.zip`. **Keep it.**
+6. Hand in: download the notebook (*File → Download → Download .ipynb*) and upload it in the [hand-in form](https://forms.gle/yKAiV4Jyj6nD7i5r6).
 
 ## The scorecard
 

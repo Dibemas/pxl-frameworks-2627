@@ -2,7 +2,7 @@
 
 Lab materials for module 2, lesson 2 *Programming Frameworks* (Monday 7 December 2026, 18:00–22:00).
 
-Tonight your assistant writes the code. You brief it, check what comes back, choose between frameworks and ship the result. Every lab ends in a short written decision in [`verdicts/`](verdicts/), not in a finished notebook.
+Tonight your assistant writes the code. You brief it, check what comes back, choose between frameworks and ship the result. Every lab ends in a short written decision, not in a finished notebook. Labs 1 and 3: one upload of your notebook per team in the [hand-in form](https://forms.gle/yKAiV4Jyj6nD7i5r6).
 
 ## House rules
 
