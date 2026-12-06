@@ -16,3 +16,8 @@ solutions/
 # Harness output
 lab3-bakeoff/results/*
 !lab3-bakeoff/results/.gitkeep
+
+# Editor files
+*.swp
+*.swo
+*~
