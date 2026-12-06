@@ -1,6 +1,6 @@
 # Lab 4 · Handover
 
-Filled in by the **receiving** team.
+Filled in by the **receiving** team, then uploaded in the hand-in form (link in Teams), choose **Lab 4**.
 
 | | |
 |---|---|

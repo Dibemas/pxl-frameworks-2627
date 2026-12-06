@@ -69,7 +69,7 @@ docker compose up --build
 docker compose run --rm check
 ```
 
-Fill in [`../verdicts/lab4_handover.md`](../verdicts/lab4_handover.md): did it work, how many minutes, what was missing in the README.
+Fill in [`../verdicts/lab4_handover.md`](../verdicts/lab4_handover.md): did it work, how many minutes, what was missing in the README. Then upload that file in the hand-in form (link in Teams) and choose **Lab 4**.
 
 ## When something does not work
 
