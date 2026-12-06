@@ -122,6 +122,7 @@ python -m venv .venv
 
 | Lab | Folder |
 |---|---|
+| 1 · Brief, don't type | [`lab1-wine/`](lab1-wine/) · [open in Colab](https://colab.research.google.com/github/Dibemas/pxl-frameworks-2627/blob/main/lab1-wine/AITA_2627_WINE_START.ipynb) |
 | 3 · Framework bake-off | [`lab3-bakeoff/`](lab3-bakeoff/) · [open in Colab](https://colab.research.google.com/github/Dibemas/pxl-frameworks-2627/blob/main/lab3-bakeoff/lab3_bakeoff.ipynb) |
 | 4 · Ship it, hand it over | [`lab4-ship/`](lab4-ship/) |
 
