@@ -2,6 +2,17 @@
 
 Copies only: never edit these files in place. Each lab loads them from this folder.
 
+## `creditcard_sample.csv` (Lab 2)
+
+| | |
+|---|---|
+| Rows | 20,000 card transactions, 85 of them fraud (0.43%) |
+| Columns | `Time` (seconds since the first transaction, 0–30,717), `V1` … `V28`, `Amount`, `Class` (1 = fraud) |
+| Size | 10.6 MB |
+| SHA-256 | `a8038b3619a2334af28d66deb5b6330485401c87a02261ae6f233cac84eb12ef` |
+
+A sample of the same Kaggle dataset (see below), in its original order, used in last year's course.
+
 ## `creditcard-subset.parquet` (Lab 3, Lab 4)
 
 | | |

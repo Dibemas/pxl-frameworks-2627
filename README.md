@@ -2,7 +2,7 @@
 
 Lab materials for module 2, lesson 2 *Programming Frameworks* (Monday 7 December 2026, 18:00–22:00).
 
-Tonight your assistant writes the code. You brief it, check what comes back, choose between frameworks and ship the result. Every lab ends in a short written decision, not in a finished notebook. Labs 1 and 3: one upload of your notebook per team in the [hand-in form](https://forms.gle/yKAiV4Jyj6nD7i5r6).
+Tonight your assistant writes the code. You brief it, check what comes back, choose between frameworks and ship the result. Every lab ends in a short written decision, not in a finished notebook. Labs 1–3: one upload of your notebook per team in the [hand-in form](https://forms.gle/yKAiV4Jyj6nD7i5r6).
 
 ## House rules
 
@@ -123,6 +123,7 @@ python -m venv .venv
 | Lab | Folder |
 |---|---|
 | 1 · Brief, don't type | [`lab1-wine/`](lab1-wine/) · [open in Colab](https://colab.research.google.com/github/Dibemas/pxl-frameworks-2627/blob/main/lab1-wine/AITA_2627_WINE_START.ipynb) |
+| 2 · Would you sign this? | [`lab2-review/`](lab2-review/) · [open in Colab](https://colab.research.google.com/github/Dibemas/pxl-frameworks-2627/blob/main/lab2-review/fraud_model_v1.ipynb) |
 | 3 · Framework bake-off | [`lab3-bakeoff/`](lab3-bakeoff/) · [open in Colab](https://colab.research.google.com/github/Dibemas/pxl-frameworks-2627/blob/main/lab3-bakeoff/lab3_bakeoff.ipynb) |
 | 4 · Ship it, hand it over | [`lab4-ship/`](lab4-ship/) |
 
