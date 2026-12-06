@@ -22,4 +22,4 @@ Add a text cell at the end of your copy with one row per finding:
 
 Below the table: the assistant you used and your first prompt.
 
-**Hand in:** one upload per team. *File → Download → Download .ipynb*, then upload that file in the [hand-in form](https://forms.gle/yKAiV4Jyj6nD7i5r6) and choose **Lab 2**.
+**Hand in:** one upload per team. *File → Download → Download .ipynb*, then upload that file in the hand-in form (link in Teams) and choose **Lab 2**.
