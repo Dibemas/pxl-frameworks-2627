@@ -18,7 +18,7 @@ In Colab, keep the runtime on **CPU** (*Runtime → Change runtime type*), and s
 2. Let your assistant fill in the three contender cells. Run the bake-off.
 3. Explain one flagged transaction with SHAP.
 4. Write five lines in [`verdicts/lab3_decision_record.md`](../verdicts/lab3_decision_record.md).
-5. Save the winner for Lab 4 with `harness.export_for_lab4(...)`: you get `lab4_model.zip`. **Keep it.**
+5. Save the winner for Lab 4 with `harness.export_for_lab4(...)`: you get `lab4_model_<name>.zip`. **Keep it.**
 
 ## The scorecard
 
@@ -31,7 +31,7 @@ In Colab, keep the runtime on **CPU** (*Runtime → Change runtime type*), and s
 | Saved model size | the files `save` writes, for the last fold's model |
 | Install size of the dependencies | disk size of the contender's `PACKAGES` and everything they need, as installed on this machine |
 
-Times only compare on the same kind of machine: the harness prints the machine under every scorecard. `quick=True` uses 3 folds on half of the data.
+Times only compare on the same kind of machine: the harness prints the machine under every scorecard. `quick=True` uses 3 folds on half of the data: about a quarter of the time. In Colab the full run of three typical contenders takes about 5 minutes; do it once, for the numbers you hand in.
 
 ## Running it on your laptop instead
 

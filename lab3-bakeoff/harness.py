@@ -243,7 +243,7 @@ def _evaluate(c, X, y, folds, quick):
     k = folds.get_n_splits()
     try:
         for i, (tr, te) in enumerate(folds.split(X, y), 1):
-            t = time.perf_counter()
+            t = t_start = time.perf_counter()
             model = c.fit(X.iloc[tr].reset_index(drop=True), y.iloc[tr].reset_index(drop=True))
             fit_s.append(time.perf_counter() - t)
             X_te, y_te = X.iloc[te].reset_index(drop=True), y.iloc[te].to_numpy()
@@ -251,6 +251,10 @@ def _evaluate(c, X, y, folds, quick):
             pr.append(average_precision_score(y_te, s))
             rec.append(float(np.mean(s[y_te == 1] >= threshold_at_budget(s, y_te))))
             print(f"  {c.NAME}: fold {i}/{k} · fit {_human_seconds(fit_s[-1])} · PR-AUC {pr[-1]:.3f}", flush=True)
+            if i == 1 and k > 1 and time.perf_counter() - t_start > 30:
+                eta = (time.perf_counter() - t_start) * (k - 1)
+                print(f"  {c.NAME}: about {eta / 60:.0f} more minute{'s' * (eta >= 90)} for this contender"
+                      + ("" if quick else " (quick=True takes about a quarter of that)"), flush=True)
     except NotImplementedError:
         print(f"  {c.NAME}: not implemented", flush=True)
         r["status"] = "not implemented"
@@ -444,7 +448,7 @@ def export_for_lab4(results, name, team="team"):
             f"{diff.max():.3g}). Lab 4 computes the score from this file alone, so every step of score() "
             "(scaling, log1p, the reconstruction error, ...) must be inside the saved model.")
 
-    out = RESULTS / "lab4_model"
+    out = RESULTS / f"lab4_model_{_slug(name)}"  # one per contender: Colab downloads only after the cell ends
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     shutil.copy2(src, out / src.name)
@@ -463,7 +467,7 @@ def export_for_lab4(results, name, team="team"):
         "versions": versions,
     }
     (out / "model_card.json").write_text(json.dumps(card, indent=2) + "\n")
-    zip_path = RESULTS / "lab4_model.zip"
+    zip_path = RESULTS / f"{out.name}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         for f in out.iterdir():
             z.write(f, f.name)
@@ -484,7 +488,7 @@ def export_for_lab4(results, name, team="team"):
             print(f"Automatic download did not start ({type(e).__name__}). Download it yourself: "
                   f"Files pane (folder icon) → {zip_path.relative_to(HERE.parent)} → right-click → Download.")
     else:
-        print(f"Zip: {zip_path}\nOr, from lab3-bakeoff/: cp results/lab4_model/* ../lab4-ship/model/")
+        print(f"Zip: {zip_path}\nOr, from lab3-bakeoff/: cp results/{out.name}/* ../lab4-ship/model/")
     return out
 
 

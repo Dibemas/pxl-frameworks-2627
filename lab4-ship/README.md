@@ -36,7 +36,7 @@ The image holds Python 3.12 and every package you need: FastAPI, Streamlit, scik
    - XGBoost → `model.save_model("model/model.json")`
    - PyTorch autoencoder → export to ONNX (`model/model.onnx`). The image has no PyTorch.
 
-   Trained on Colab? Download the model file from Colab's *Files* pane and put it in `lab4-ship/model/` on your laptop.
+   Did Lab 3? Unzip the `lab4_model_<name>.zip` from Lab 3's last step into `lab4-ship/model/`: it holds the model file and a ready `model_card.json`.
 
    No Lab 3 model? Use the ready one: `cp model/fallback_model_card.json model/model_card.json`
 
